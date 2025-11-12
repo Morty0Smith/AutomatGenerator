@@ -61,12 +61,25 @@ class DiagrammSystem:
             indent=4
         )
 
+def createTikTakToe(col:int,row:int,depth:int, system:DiagrammSystem,currentField:list[list[int]]):
+    for i in range (depth):
+        for j in range(depth):
+            pass
+
+def checkWinCondition(currentField:list[list[int]]) -> bool:
+    for r in currentField:
+        hasWonInRow:bool = true
+        for c in r:
+            if not c:
+                hasWonInRow = False
+        if hasWonInRow:
+            return True
+    return False
 
 testSystem:DiagrammSystem = DiagrammSystem()
 testSystem.machine.addNode("test",True)
 testSystem.machine.addNode("Door 1 open",False)
 testSingleTransition:list[SingleTransition] = [SingleTransition("1","OXX")]
-testSystem.machine.addTransition("0","1",testSingleTransition)
 testSystemJson:str = testSystem.toJSON()
 with open("out.json", "w") as output:
     output.write(testSystemJson)
